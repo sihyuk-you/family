@@ -1,0 +1,21 @@
+현재 프로젝트 기준 DB 설정 메모 (Docker Compose)
+
+[서비스명]
+- postgres
+
+[기본 연결 정보]
+- Host(컨테이너 내부): postgres
+- Port(컨테이너 내부): 5432
+- Port(호스트 노출): 5433
+- DB: family_platform
+- USER: family
+- PASSWORD: family
+
+[psql 접속]
+docker compose exec postgres psql -U family -d family_platform
+
+[백업]
+./docker/db_backup.sh
+
+[복구]
+./docker/db_restore.sh ./backups/backup_YYYYMMDDHHMMSS.dump

@@ -1,0 +1,43 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: family-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/family_platform
+      SPRING_DATASOURCE_USERNAME: family
+      SPRING_DATASOURCE_PASSWORD: family
+      APP_JWT_SECRET: change-this-to-a-long-random-secret-key-for-production-123456789
+      APP_UPLOAD_DIR: /app/uploads
+      APP_FRONTEND_ORIGIN: http://localhost:8070,http://127.0.0.1:8070
+    ports:
+      - "8070:8070"
+    volumes:
+      - family-uploads:/app/uploads
+
+  postgres:
+    image: postgres:16
+    container_name: family-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: family_platform
+      POSTGRES_USER: family
+      POSTGRES_PASSWORD: family
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U family -d family_platform"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - family-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  family-uploads:
+  family-postgres-data:

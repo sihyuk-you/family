@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>정보</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    
+<div class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">F</div>
+      <div class="stack" style="gap:2px">
+        <div style="font-weight:1000; font-size:14px">정보</div>
+        <div class="small">Mobile UI Sample</div>
+      </div>
+    </div>
+    <div class="header-actions">
+<select class="family" aria-label="Family 선택">
+  <option>친가</option>
+  <option>외가</option>
+</select>
+</div>
+  </div>
+</div>
+
+    <main class="main">
+      
+<div class="card pad">
+  <div class="row">
+    <div class="stack" style="gap:2px">
+      <h1>가족 정보</h1>
+      <div class="small">중요 항목은 상단 고정(핀)</div>
+    </div>
+    <button class="btn primary" style="height:44px" data-toast="(샘플) 추가">+ 추가</button>
+  </div>
+</div>
+
+<div class="card pad">
+  <div class="row">
+    <h2>📌 고정</h2>
+    <span class="badge">2</span>
+  </div>
+  <div class="sep"></div>
+  <div class="list">
+    <div class="cell">
+      <div class="meta">
+        <div class="cell-title">집 주소</div>
+        <div class="cell-sub">서울 ○○구 ○○로 123</div>
+      </div>
+      <button class="btn" style="height:44px" data-toast="(샘플) 고정 해제">핀</button>
+    </div>
+    <div class="cell">
+      <div class="meta">
+        <div class="cell-title">주치의</div>
+        <div class="cell-sub">○○내과 02-xxx-xxxx</div>
+      </div>
+      <button class="btn" style="height:44px" data-toast="(샘플) 고정 해제">핀</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="list">
+    <div class="cell">
+      <div class="meta">
+        <div class="cell-title">관리사무소</div>
+        <div class="cell-sub">02-xxx-xxxx</div>
+      </div>
+      <button class="btn" style="height:44px" data-toast="(샘플) 핀 고정">핀</button>
+    </div>
+    <div class="cell">
+      <div class="meta">
+        <div class="cell-title">비상연락</div>
+        <div class="cell-sub">119 / 112</div>
+      </div>
+      <button class="btn" style="height:44px" data-toast="(샘플) 핀 고정">핀</button>
+    </div>
+  </div>
+</div>
+
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  
+<div class="bottom">
+  <div class="bottom-inner">
+    <a class="navbtn" data-nav href="chat.html">
+      <div class="icon">💬</div><div>채팅</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="photos.html">
+      <div class="icon">🖼️</div><div>사진</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="calendar.html">
+      <div class="icon">📅</div><div>달력</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="family-info.html">
+      <div class="icon">📌</div><div>정보</div>
+    </a>
+    <a class="navbtn" data-nav href="more.html">
+      <div class="icon">☰</div><div>더</div>
+    </a>
+  </div>
+</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

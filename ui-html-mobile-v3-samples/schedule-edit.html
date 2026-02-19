@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>일정</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    
+<div class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">F</div>
+      <div class="stack" style="gap:2px">
+        <div style="font-weight:1000; font-size:14px">일정</div>
+        <div class="small">Mobile UI Sample</div>
+      </div>
+    </div>
+    <div class="header-actions">
+<select class="family" aria-label="Family 선택">
+  <option>친가</option>
+  <option>외가</option>
+</select>
+</div>
+  </div>
+</div>
+
+    <main class="main">
+      
+<div class="card pad">
+  <div class="notice">
+    <h1>일정 추가</h1>
+    <p class="small">반복(매주/매달/매년) 설정 가능. 반복 일정은 “시리즈”로 관리합니다.</p>
+  </div>
+</div>
+
+<div class="card pad">
+  <div class="stack">
+    <div class="field"><label>제목</label><input placeholder="예: 병원 진료" /></div>
+
+    <div class="row">
+      <div class="field" style="flex:1"><label>시작 날짜</label><input type="date" value="2026-02-16" /></div>
+      <div class="field" style="flex:1"><label>시간(선택)</label><input type="time" value="14:00" /></div>
+    </div>
+
+    <div class="field">
+      <label>담당자(색)</label>
+      <select>
+        <option>엄마 (초록)</option>
+        <option>아빠 (파랑)</option>
+        <option selected>민수 (주황)</option>
+        <option>할머니 (보라)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>반복</label>
+      <div class="chips">
+        <button class="btn" style="height:44px" type="button" data-toast="(샘플) 반복 없음">없음</button>
+        <button class="btn" style="height:44px" type="button" data-toast="(샘플) 매주 반복">매주</button>
+        <button class="btn" style="height:44px" type="button" data-toast="(샘플) 매달 반복">매달</button>
+        <button class="btn" style="height:44px" type="button" data-toast="(샘플) 매년 반복">매년</button>
+      </div>
+      <div class="small" style="margin-top:8px">
+        예) 매주: 선택한 요일마다 반복 / 매달: 같은 날짜 / 매년: 같은 월-일
+      </div>
+    </div>
+
+    <div class="field">
+      <label>반복 종료(선택)</label>
+      <select>
+        <option>종료 없음</option>
+        <option>종료 날짜 지정</option>
+        <option>횟수 지정</option>
+      </select>
+      <div class="small">MVP: 종료 없음만 먼저 구현 가능</div>
+    </div>
+
+    <div class="field">
+      <label>메모(선택)</label>
+      <textarea placeholder="간단 메모"></textarea>
+    </div>
+
+    <div class="field">
+      <label>공유 대상 Family(복수 선택 가능)</label>
+      <div class="card pad" style="background:#0f0f12">
+        <div class="row"><div style="font-weight:900">친가</div><input type="checkbox" checked /></div>
+        <div class="sep"></div>
+        <div class="row"><div style="font-weight:900">외가</div><input type="checkbox" /></div>
+      </div>
+    </div>
+
+    <button class="btn primary full" data-toast="(샘플) 저장">저장</button>
+    <a class="btn ghost full" href="calendar.html">취소</a>
+  </div>
+</div>
+
+<div class="card pad">
+  <div class="small">
+    <b>반복 일정 수정/삭제 규칙</b><br/>
+    - 반복 일정은 “시리즈(Series)”로 저장<br/>
+    - 수정/삭제 시: 기본은 <b>일괄 적용</b>(시리즈 전체)<br/>
+    - 필요 시 옵션(추후): 이번만 / 이후부터 / 전체
+  </div>
+</div>
+
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  
+<div class="bottom">
+  <div class="bottom-inner">
+    <a class="navbtn" data-nav href="chat.html">
+      <div class="icon">💬</div><div>채팅</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="photos.html">
+      <div class="icon">🖼️</div><div>사진</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="calendar.html">
+      <div class="icon">📅</div><div>달력</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="family-info.html">
+      <div class="icon">📌</div><div>정보</div>
+    </a>
+    <a class="navbtn" data-nav href="more.html">
+      <div class="icon">☰</div><div>더</div>
+    </a>
+  </div>
+</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

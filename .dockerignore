@@ -1,0 +1,12 @@
+.git
+.vscode
+ui-html-mobile-v3-samples
+
+frontend/node_modules
+frontend/dist
+
+backend/.gradle
+backend/build
+backend/uploads
+
+*.zip

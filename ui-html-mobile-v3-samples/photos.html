@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>사진</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    
+<div class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">F</div>
+      <div class="stack" style="gap:2px">
+        <div style="font-weight:1000; font-size:14px">사진</div>
+        <div class="small">Mobile UI Sample</div>
+      </div>
+    </div>
+    <div class="header-actions">
+<select class="family" aria-label="Family 선택">
+  <option>친가</option>
+  <option>외가</option>
+</select>
+</div>
+  </div>
+</div>
+
+    <main class="main">
+      
+<div class="card pad">
+  <div class="row">
+    <div class="stack" style="gap:2px">
+      <h1>사진 앨범</h1>
+      <div class="small">썸네일 → 선택 시 모달로 원본 보기</div>
+    </div>
+    <label class="btn primary" style="height:44px; cursor:pointer">
+      + 업로드
+      <input type="file" accept="image/*" multiple style="display:none" />
+    </label>
+  </div>
+  <div class="sep"></div>
+  <div class="small">
+    - 여러 장 업로드 가능 · 최신순<br/>
+    - 복수 Family 사용자는 업로드 시 대상 Family 복수 선택(체크 모달)<br/>
+    - 삭제: 업로더 + 관리자
+  </div>
+</div>
+
+<div class="card pad">
+  <div class="gallery">
+    <div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=1" data-cap="사진 #1(샘플)">
+      <img src="https://picsum.photos/400/400?random=1" alt="thumb 1"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=2" data-cap="사진 #2(샘플)">
+      <img src="https://picsum.photos/400/400?random=2" alt="thumb 2"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=3" data-cap="사진 #3(샘플)">
+      <img src="https://picsum.photos/400/400?random=3" alt="thumb 3"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=4" data-cap="사진 #4(샘플)">
+      <img src="https://picsum.photos/400/400?random=4" alt="thumb 4"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=5" data-cap="사진 #5(샘플)">
+      <img src="https://picsum.photos/400/400?random=5" alt="thumb 5"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=6" data-cap="사진 #6(샘플)">
+      <img src="https://picsum.photos/400/400?random=6" alt="thumb 6"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=7" data-cap="사진 #7(샘플)">
+      <img src="https://picsum.photos/400/400?random=7" alt="thumb 7"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=8" data-cap="사진 #8(샘플)">
+      <img src="https://picsum.photos/400/400?random=8" alt="thumb 8"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=9" data-cap="사진 #9(샘플)">
+      <img src="https://picsum.photos/400/400?random=9" alt="thumb 9"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=10" data-cap="사진 #10(샘플)">
+      <img src="https://picsum.photos/400/400?random=10" alt="thumb 10"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=11" data-cap="사진 #11(샘플)">
+      <img src="https://picsum.photos/400/400?random=11" alt="thumb 11"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=12" data-cap="사진 #12(샘플)">
+      <img src="https://picsum.photos/400/400?random=12" alt="thumb 12"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=13" data-cap="사진 #13(샘플)">
+      <img src="https://picsum.photos/400/400?random=13" alt="thumb 13"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=14" data-cap="사진 #14(샘플)">
+      <img src="https://picsum.photos/400/400?random=14" alt="thumb 14"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=15" data-cap="사진 #15(샘플)">
+      <img src="https://picsum.photos/400/400?random=15" alt="thumb 15"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=16" data-cap="사진 #16(샘플)">
+      <img src="https://picsum.photos/400/400?random=16" alt="thumb 16"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=17" data-cap="사진 #17(샘플)">
+      <img src="https://picsum.photos/400/400?random=17" alt="thumb 17"/>
+    </div><div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=18" data-cap="사진 #18(샘플)">
+      <img src="https://picsum.photos/400/400?random=18" alt="thumb 18"/>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div style="font-weight:1000" id="modalCap">사진</div>
+      <div class="row" style="gap:8px">
+        <button class="btn danger" style="height:42px" data-toast="(샘플) 삭제">삭제</button>
+        <button class="btn" style="height:42px" onclick="closeModal()">닫기</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <img id="modalImg" alt="preview"/>
+    </div>
+  </div>
+</div>
+
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  
+<div class="bottom">
+  <div class="bottom-inner">
+    <a class="navbtn" data-nav href="chat.html">
+      <div class="icon">💬</div><div>채팅</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="photos.html">
+      <div class="icon">🖼️</div><div>사진</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="calendar.html">
+      <div class="icon">📅</div><div>달력</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="family-info.html">
+      <div class="icon">📌</div><div>정보</div>
+    </a>
+    <a class="navbtn" data-nav href="more.html">
+      <div class="icon">☰</div><div>더</div>
+    </a>
+  </div>
+</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

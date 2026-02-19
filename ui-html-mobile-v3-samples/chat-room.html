@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>채팅</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    
+<div class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">F</div>
+      <div class="stack" style="gap:2px">
+        <div style="font-weight:1000; font-size:14px">채팅</div>
+        <div class="small">Mobile UI Sample</div>
+      </div>
+    </div>
+    <div class="header-actions">
+<select class="family" aria-label="Family 선택">
+  <option>친가</option>
+  <option>외가</option>
+</select>
+</div>
+  </div>
+</div>
+
+    <main class="main">
+      
+<div class="card pad">
+  <div class="row">
+    <div class="stack" style="gap:2px">
+      <h1>가족방</h1>
+      <div class="small">폴링 기반 (afterId 증분)</div>
+    </div>
+    <button class="btn danger" style="height:44px" data-toast="(샘플) 방 삭제">삭제</button>
+  </div>
+</div>
+
+<div class="card" style="overflow:hidden">
+  <div class="list" style="max-height:46vh; overflow:auto">
+    <div class="cell">
+      <div class="row" style="flex:1; justify-content:flex-start; gap:12px; align-items:flex-start">
+        <div class="avatar">엄</div>
+        <div class="meta">
+          <div class="cell-title">엄마 <span class="small">10:14</span></div>
+          <div class="cell-sub">내일 3시에 병원 예약했어</div>
+        </div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="row" style="flex:1; justify-content:flex-start; gap:12px; align-items:flex-start">
+        <div class="avatar">나</div>
+        <div class="meta">
+          <div class="cell-title">나 <span class="small">10:16</span></div>
+          <div class="cell-sub">오케이!</div>
+        </div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="row" style="flex:1; justify-content:flex-start; gap:12px; align-items:flex-start">
+        <div class="avatar">아</div>
+        <div class="meta">
+          <div class="cell-title">아빠 <span class="small">10:22</span></div>
+          <div class="cell-sub">
+            <span class="chip">🖼 사진</span>
+            <div class="sep"></div>
+            <div class="thumb" data-open data-src="https://picsum.photos/1200/900?random=71" data-cap="채팅 첨부 사진(샘플)">
+              <img src="https://picsum.photos/400/400?random=71" alt="thumb"/>
+            </div>
+            <div class="small" style="margin-top:8px">* 실제 구현: 현재 Family 앨범에도 자동 포함</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card pad">
+  <div class="stack">
+    <div class="row">
+      <button class="btn" style="flex:1" data-toast="(샘플) 위치 공유">📍 위치</button>
+      <label class="btn" style="flex:1; cursor:pointer">
+        🖼 사진
+        <input type="file" accept="image/*" style="display:none" />
+      </label>
+    </div>
+    <div class="row">
+      <input style="flex:1" placeholder="메시지 입력..." />
+      <button class="btn primary" style="width:92px" data-toast="(샘플) 전송">전송</button>
+    </div>
+    <a class="btn ghost full" href="chat.html">← 방 목록</a>
+  </div>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div style="font-weight:1000" id="modalCap">보기</div>
+      <button class="btn" style="height:42px" onclick="closeModal()">닫기</button>
+    </div>
+    <div class="modal-body">
+      <img id="modalImg" alt="preview"/>
+    </div>
+  </div>
+</div>
+
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  
+<div class="bottom">
+  <div class="bottom-inner">
+    <a class="navbtn" data-nav href="chat.html">
+      <div class="icon">💬</div><div>채팅</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="photos.html">
+      <div class="icon">🖼️</div><div>사진</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="calendar.html">
+      <div class="icon">📅</div><div>달력</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="family-info.html">
+      <div class="icon">📌</div><div>정보</div>
+    </a>
+    <a class="navbtn" data-nav href="more.html">
+      <div class="icon">☰</div><div>더</div>
+    </a>
+  </div>
+</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

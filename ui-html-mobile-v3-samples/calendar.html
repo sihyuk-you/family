@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>달력</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    
+<div class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">F</div>
+      <div class="stack" style="gap:2px">
+        <div style="font-weight:1000; font-size:14px">달력</div>
+        <div class="small">Mobile UI Sample</div>
+      </div>
+    </div>
+    <div class="header-actions">
+<select class="family" aria-label="Family 선택">
+  <option>친가</option>
+  <option>외가</option>
+</select>
+</div>
+  </div>
+</div>
+
+    <main class="main">
+      
+<div class="card pad">
+  <div class="cal-head">
+    <button class="btn" style="height:44px; width:76px" data-toast="이전 달(샘플)">◀</button>
+    <div class="cal-title">2026년 2월</div>
+    <button class="btn" style="height:44px; width:76px" data-toast="다음 달(샘플)">▶</button>
+  </div>
+  <div class="sep"></div>
+  
+<div class="legend">
+  <span class="chip"><span class="dot" style="background:#22c55e"></span>엄마</span>
+  <span class="chip"><span class="dot" style="background:#3b82f6"></span>아빠</span>
+  <span class="chip"><span class="dot" style="background:#f59e0b"></span>민수</span>
+  <span class="chip"><span class="dot" style="background:#a855f7"></span>할머니</span>
+</div>
+
+  <div class="small" style="margin-top:10px">
+    구성원 색상 dot로 일정 존재를 표시합니다.
+  </div>
+  <div class="cal-grid"><div class="cal-dow">일</div><div class="cal-dow">월</div><div class="cal-dow">화</div><div class="cal-dow">수</div><div class="cal-dow">목</div><div class="cal-dow">금</div><div class="cal-dow">토</div><div class="day" data-toast="(샘플) 1일 선택"><div class="n">1</div></div><div class="day" data-toast="(샘플) 2일 선택"><div class="n">2</div><div class="dots"><span class="dot" style="background:#22c55e"></span><span class="dot" style="background:#f59e0b"></span></div></div><div class="day" data-toast="(샘플) 3일 선택"><div class="n">3</div></div><div class="day" data-toast="(샘플) 4일 선택"><div class="n">4</div></div><div class="day" data-toast="(샘플) 5일 선택"><div class="n">5</div><div class="dots"><span class="dot" style="background:#3b82f6"></span></div></div><div class="day" data-toast="(샘플) 6일 선택"><div class="n">6</div></div><div class="day" data-toast="(샘플) 7일 선택"><div class="n">7</div></div><div class="day" data-toast="(샘플) 8일 선택"><div class="n">8</div><div class="dots"><span class="dot" style="background:#a855f7"></span></div></div><div class="day" data-toast="(샘플) 9일 선택"><div class="n">9</div></div><div class="day" data-toast="(샘플) 10일 선택"><div class="n">10</div></div><div class="day" data-toast="(샘플) 11일 선택"><div class="n">11</div></div><div class="day" data-toast="(샘플) 12일 선택"><div class="n">12</div></div><div class="day" data-toast="(샘플) 13일 선택"><div class="n">13</div></div><div class="day" data-toast="(샘플) 14일 선택"><div class="n">14</div><div class="dots"><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#3b82f6"></span></div></div><div class="day" data-toast="(샘플) 15일 선택"><div class="n">15</div></div><div class="day today" data-toast="(샘플) 16일 선택"><div class="n">16</div></div><div class="day" data-toast="(샘플) 17일 선택"><div class="n">17</div></div><div class="day" data-toast="(샘플) 18일 선택"><div class="n">18</div><div class="dots"><span class="dot" style="background:#22c55e"></span></div></div><div class="day" data-toast="(샘플) 19일 선택"><div class="n">19</div></div><div class="day" data-toast="(샘플) 20일 선택"><div class="n">20</div></div><div class="day" data-toast="(샘플) 21일 선택"><div class="n">21</div><div class="dots"><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#a855f7"></span></div></div><div class="day" data-toast="(샘플) 22일 선택"><div class="n">22</div></div><div class="day" data-toast="(샘플) 23일 선택"><div class="n">23</div></div><div class="day" data-toast="(샘플) 24일 선택"><div class="n">24</div></div><div class="day" data-toast="(샘플) 25일 선택"><div class="n">25</div></div><div class="day" data-toast="(샘플) 26일 선택"><div class="n">26</div></div><div class="day" data-toast="(샘플) 27일 선택"><div class="n">27</div></div><div class="day" data-toast="(샘플) 28일 선택"><div class="n">28</div></div></div>
+</div>
+
+<div class="card pad">
+  <div class="row">
+    <h2>선택한 날짜: 2/16</h2>
+    <a class="btn primary" style="height:44px" href="schedule-edit.html">+ 추가</a>
+  </div>
+  <div class="sep"></div>
+
+  <div class="list">
+    <div class="cell">
+      <div class="meta">
+        <div class="cell-title"><span class="dot" style="background:#22c55e"></span>병원 14:00</div>
+        <div class="cell-sub">담당: 엄마 · 공유: 친가</div>
+      </div>
+      <span class="badge new">NEW</span>
+    </div>
+    <div class="cell">
+      <div class="meta">
+        <div class="cell-title"><span class="dot" style="background:#f59e0b"></span>학원 상담</div>
+        <div class="cell-sub">담당: 민수 · 공유: 친가·외가</div>
+      </div>
+      <button class="btn" style="height:44px" data-toast="(샘플) 상세">보기</button>
+    </div>
+  </div>
+</div>
+
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  
+<div class="bottom">
+  <div class="bottom-inner">
+    <a class="navbtn" data-nav href="chat.html">
+      <div class="icon">💬</div><div>채팅</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="photos.html">
+      <div class="icon">🖼️</div><div>사진</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="calendar.html">
+      <div class="icon">📅</div><div>달력</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="family-info.html">
+      <div class="icon">📌</div><div>정보</div>
+    </a>
+    <a class="navbtn" data-nav href="more.html">
+      <div class="icon">☰</div><div>더</div>
+    </a>
+  </div>
+</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

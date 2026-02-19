@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>더보기</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    
+<div class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">F</div>
+      <div class="stack" style="gap:2px">
+        <div style="font-weight:1000; font-size:14px">더보기</div>
+        <div class="small">Mobile UI Sample</div>
+      </div>
+    </div>
+    <div class="header-actions">
+<select class="family" aria-label="Family 선택">
+  <option>친가</option>
+  <option>외가</option>
+</select>
+</div>
+  </div>
+</div>
+
+    <main class="main">
+      
+<div class="card pad">
+  <div class="row">
+    <div class="row" style="flex:1; justify-content:flex-start; gap:12px">
+      <div class="avatar">나</div>
+      <div class="meta">
+        <div class="cell-title">김민수 (민수)</div>
+        <div class="cell-sub">010-xxxx-xxxx</div>
+      </div>
+    </div>
+    <span class="badge">USER</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="list">
+    <a class="cell" href="admin-families.html">
+      <div class="meta">
+        <div class="cell-title">관리자: Family 관리</div>
+        <div class="cell-sub">친가/외가 추가·제거</div>
+      </div>
+      <span class="badge">🛠️</span>
+    </a>
+    <a class="cell" href="login.html" data-toast="(샘플) 로그아웃">
+      <div class="meta"><div class="cell-title">로그아웃</div><div class="cell-sub">쿠키 삭제</div></div>
+      <span class="badge">🚪</span>
+    </a>
+  </div>
+</div>
+
+<div class="card pad">
+  <div class="small">
+    <b>NEW 표시 정책(요약)</b><br/>
+    - 탭/메뉴에 “NEW” 배지 표시<br/>
+    - 채팅: 읽지 않은 메시지/방 업데이트<br/>
+    - 사진: 새 업로드 존재<br/>
+    - 달력: 오늘 이후 새 일정/변경 존재
+  </div>
+</div>
+
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  
+<div class="bottom">
+  <div class="bottom-inner">
+    <a class="navbtn" data-nav href="chat.html">
+      <div class="icon">💬</div><div>채팅</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="photos.html">
+      <div class="icon">🖼️</div><div>사진</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="calendar.html">
+      <div class="icon">📅</div><div>달력</div>
+      <div class="pill">NEW</div>
+    </a>
+    <a class="navbtn" data-nav href="family-info.html">
+      <div class="icon">📌</div><div>정보</div>
+    </a>
+    <a class="navbtn" data-nav href="more.html">
+      <div class="icon">☰</div><div>더</div>
+    </a>
+  </div>
+</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

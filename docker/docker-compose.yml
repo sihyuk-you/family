@@ -1,0 +1,263 @@
+services:
+  ####################################################
+  # 1) PostgreSQL
+  ####################################################
+  postgres:
+    image: postgres:17.5-alpine
+    container_name: dazedayz-postgres17
+    restart: unless-stopped
+
+    # ✅ 외부 접속 필요하므로 포트 개방
+    ports:
+      - "5432:5432"
+
+    # ✅ 최초 initdb(처음 볼륨 생성) 시 사용하는 슈퍼유저
+    environment:
+      POSTGRES_USER: "admin"
+      POSTGRES_PASSWORD: "tlgur1"
+      POSTGRES_DB: "postgres"
+
+    # ✅ 데이터 영구 저장
+    volumes:
+      - ${HOME}/dazedayz/postgres:/var/lib/postgresql/data
+
+    networks:
+      - app-net
+
+    # ✅ "DB 준비됨" 상태 체크
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+
+  ####################################################
+  # 2) Application (admin-portal)
+  ####################################################
+  admin-portal:
+    # ✅ private 이미지
+    image: "syugi/dazedayz:latest"
+    container_name: dazedayz-admin-portal
+    restart: unless-stopped
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    # 환경변수 파일(.env) 사용하려면 유지
+    # env_file:
+    #   - .env
+
+    environment:
+      # ✅ DB는 컨테이너 이름으로 접속
+      DB_HOST: "postgres"
+      DB_PORT: "5432"
+      DB_USER: "sundaze"
+      DB_PASSWORD: "gPdud1212!"
+      DB_NAME: "dazedayz"
+
+      # 앱 설정(필요한 것들 그대로 유지)
+      PORTAL_PORT: "8080"
+      JWT_SECRET: "${JWT_SECRET:-change-this-super-long-secret-key-32chars}"
+      JWT_EXP_SECONDS: "${JWT_EXP_SECONDS:-36000}"
+      MAILEROO_API_KEY: "${MAILEROO_API_KEY:-}"
+
+      ADMIN_EMAIL: "${ADMIN_EMAIL:-admin@dazedayz.com}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-admin1234}"
+      ADMIN_NAME: "${ADMIN_NAME:-유시혁}"
+      ADMIN_TEL: "${ADMIN_TEL:-01037934403}"
+
+    # ✅ 외부 노출은 nginx가 담당 → 내부만 expose
+    expose:
+      - "8080"
+
+    networks:
+      - app-net
+
+    # ✅ 앱이 "진짜 응답 가능한 상태"인지 체크
+    # - 앱이 / 경로에서 200이 아니면 실패할 수 있음(그땐 /health 같은 엔드포인트로 바꾸세요)
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+
+
+  ####################################################
+  # 3) NGINX (Reverse Proxy + TLS)
+  ####################################################
+  nginx:
+    image: nginx:latest
+    container_name: dazedayz-nginx
+    restart: unless-stopped
+
+    # 외부 공개 포트
+    ports:
+      - "80:80"
+      - "443:443"
+
+    # nginx 설정 + 인증서를 yml에 포함
+    configs:
+      - source: nginx_conf
+        target: /etc/nginx/conf.d/default.conf
+      - source: ssl_fullchain
+        target: /etc/nginx/certs/fullchain.pem
+      - source: ssl_privkey
+        target: /etc/nginx/certs/privkey.pem
+
+    networks:
+      - app-net
+
+    # ✅ admin-portal이 healthy 된 뒤에 nginx 시작
+    depends_on:
+      admin-portal:
+        condition: service_healthy
+
+
+####################################################
+# configs: yml 내부에 파일 내용을 포함
+####################################################
+configs:
+
+  ##################################################
+  # NGINX CONF
+  ##################################################
+  nginx_conf:
+    content: |
+      server {
+          listen 80;
+          server_name dazedayz.kro.kr myfamily.p-e.kr;
+          return 301 https://$$host$$request_uri;
+      }
+
+      server {
+          listen 443 ssl;
+          server_name dazedayz.kro.kr;
+
+          ssl_certificate     /etc/nginx/certs/fullchain.pem;
+          ssl_certificate_key /etc/nginx/certs/privkey.pem;
+
+          ssl_protocols TLSv1.2 TLSv1.3;
+          ssl_prefer_server_ciphers on;
+
+          client_max_body_size 100M;
+
+          location / {
+              proxy_pass http://admin-portal:8080;
+
+              proxy_set_header Host $$host;
+              proxy_set_header X-Real-IP $$remote_addr;
+              proxy_set_header X-Forwarded-For $$proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto $$scheme;
+
+              proxy_http_version 1.1;
+              proxy_buffering off;
+              proxy_read_timeout 300s;
+          }
+      }
+
+
+
+  ##################################################
+  # TLS cert / key (여기에 실제 전체 내용 붙여넣기)
+  ##################################################
+  ssl_fullchain:
+    content: |
+      -----BEGIN CERTIFICATE-----
+      MIIFBDCCA+ygAwIBAgISBV+Lj7D8/6cZtvxQe9I1qaf4MA0GCSqGSIb3DQEBCwUA
+      MDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQD
+      EwNSMTIwHhcNMjYwMTI4MTQyNjU3WhcNMjYwNDI4MTQyNjU2WjAaMRgwFgYDVQQD
+      Ew9kYXplZGF5ei5rcm8ua3IwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIB
+      AQC93U+sTmJwlvtf16KxYTWdNok/EQzbXq4i2ie1nV2YoUvWSjB1K98Lr1YuDeT6
+      OkdaQUGE/QI15Bjy98tBwKLy746cUEXjKzFyJt1n3X+R263M2nMPQFs3gR/IzS2i
+      qhuNmgybmEfjU7SkJlkZUcNA6bx2T+KfpEOR/eL4Ox0sVwSIeSgCz2wrkQIVwUs/
+      CwMzzt4sv4q6HAWL4BiZFOo1ZZbBLfNG2FECOz+BG0tNGI3d9nhDmBIwvWRlznbF
+      rJOus9Qhm0j8p4g8y0hvFWjNnAKkeICqbM2qGgyESVKv/pH44XF3e3O0OH1sbeQW
+      w2xkY8xLi7+HmHSGOjCqonwxAgMBAAGjggIpMIICJTAOBgNVHQ8BAf8EBAMCBaAw
+      HQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMAwGA1UdEwEB/wQCMAAwHQYD
+      VR0OBBYEFBiNhW7nQizFR5ABEKNlMUzPfHHQMB8GA1UdIwQYMBaAFAC1KfItjm8x
+      6JtMrXg++tzpDNHSMDMGCCsGAQUFBwEBBCcwJTAjBggrBgEFBQcwAoYXaHR0cDov
+      L3IxMi5pLmxlbmNyLm9yZy8wGgYDVR0RBBMwEYIPZGF6ZWRheXoua3JvLmtyMBMG
+      A1UdIAQMMAowCAYGZ4EMAQIBMC8GA1UdHwQoMCYwJKAioCCGHmh0dHA6Ly9yMTIu
+      Yy5sZW5jci5vcmcvMTIxLmNybDCCAQ0GCisGAQQB1nkCBAIEgf4EgfsA+QB3AA5X
+      lLzzrqk+MxssmQez95Dfm8I9cTIl3SGpJaxhxU4hAAABnAU1oyIAAAQDAEgwRgIh
+      AKLc5YO9A5JPw46m8w0XHf7xxIYOQe3gSxQoIhmz1avoAiEAyLXznrUn+qFdahN0
+      +ih9fGBlZu5q8KXAOCJiUMvWZ78AfgAai51pSleYyJmgyoi99I/AtFZgzMNgDR9x
+      9Gn/x9GsowAAAZwFNaU/AAgAAAUAPc2bmQQDAEcwRQIhAOjC/2bVgSq7dUFGU4hS
+      Tc0LsqZXt9X8QwBtuB2PDrISAiBJvq82krSfXbqF2phJ2rNq0t3coU3pzC7b6p36
+      0r83YzANBgkqhkiG9w0BAQsFAAOCAQEARvaeP3A+A+mZWQ2oRbNY483OQcPmuD2Z
+      3RVTL00iX9lLZbp4t+/OTZMjL3NFO+wQ/25SEAR0hUBneZ6sLQSwU1tNodfuUX8M
+      IZv2YHgvNUcUMibEJizx4+qXLI/56OMcT3iaCG/qDFKCnWGsbqXDx2VDRmYiNYAX
+      1tuBWweGcqbfwLK+kuvt2S9G4Lbrz0trZ9LkcaVk3Yq0B+TPG9C8YfJEAOD4WUpm
+      v7WiqdTQEUwhEeb/QP1FcugbCovgbLnTuBJvTpBTcFPsvuZjeHthoRzhI9qDSfao
+      /iFt8naeePK6PomgFY9/7FDUkKAX1JgPJ9PqScBt1BAvY/+Deat4mw==
+      -----END CERTIFICATE-----
+      -----BEGIN CERTIFICATE-----
+      MIIFBjCCAu6gAwIBAgIRAMISMktwqbSRcdxA9+KFJjwwDQYJKoZIhvcNAQELBQAw
+      TzELMAkGA1UEBhMCVVMxKTAnBgNVBAoTIEludGVybmV0IFNlY3VyaXR5IFJlc2Vh
+      cmNoIEdyb3VwMRUwEwYDVQQDEwxJU1JHIFJvb3QgWDEwHhcNMjQwMzEzMDAwMDAw
+      WhcNMjcwMzEyMjM1OTU5WjAzMQswCQYDVQQGEwJVUzEWMBQGA1UEChMNTGV0J3Mg
+      RW5jcnlwdDEMMAoGA1UEAxMDUjEyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIB
+      CgKCAQEA2pgodK2+lP474B7i5Ut1qywSf+2nAzJ+Npfs6DGPpRONC5kuHs0BUT1M
+      5ShuCVUxqqUiXXL0LQfCTUA83wEjuXg39RplMjTmhnGdBO+ECFu9AhqZ66YBAJpz
+      kG2Pogeg0JfT2kVhgTU9FPnEwF9q3AuWGrCf4yrqvSrWmMebcas7dA8827JgvlpL
+      Thjp2ypzXIlhZZ7+7Tymy05v5J75AEaz/xlNKmOzjmbGGIVwx1Blbzt05UiDDwhY
+      XS0jnV6j/ujbAKHS9OMZTfLuevYnnuXNnC2i8n+cF63vEzc50bTILEHWhsDp7CH4
+      WRt/uTp8n1wBnWIEwii9Cq08yhDsGwIDAQABo4H4MIH1MA4GA1UdDwEB/wQEAwIB
+      hjAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwEwEgYDVR0TAQH/BAgwBgEB
+      /wIBADAdBgNVHQ4EFgQUALUp8i2ObzHom0yteD763OkM0dIwHwYDVR0jBBgwFoAU
+      ebRZ5nu25eQBc4AIiMgaWPbpm24wMgYIKwYBBQUHAQEEJjAkMCIGCCsGAQUFBzAC
+      hhZodHRwOi8veDEuaS5sZW5jci5vcmcvMBMGA1UdIAQMMAowCAYGZ4EMAQIBMCcG
+      A1UdHwQgMB4wHKAaoBiGFmh0dHA6Ly94MS5jLmxlbmNyLm9yZy8wDQYJKoZIhvcN
+      AQELBQADggIBAI910AnPanZIZTKS3rVEyIV29BWEjAK/duuz8eL5boSoVpHhkkv3
+      4eoAeEiPdZLj5EZ7G2ArIK+gzhTlRQ1q4FKGpPPaFBSpqV/xbUb5UlAXQOnkHn3m
+      FVj+qYv87/WeY+Bm4sN3Ox8BhyaU7UAQ3LeZ7N1X01xxQe4wIAAE3JVLUCiHmZL+
+      qoCUtgYIFPgcg350QMUIWgxPXNGEncT921ne7nluI02V8pLUmClqXOsCwULw+PVO
+      ZCB7qOMxxMBoCUeL2Ll4oMpOSr5pJCpLN3tRA2s6P1KLs9TSrVhOk+7LX28NMUlI
+      usQ/nxLJID0RhAeFtPjyOCOscQBA53+NRjSCak7P4A5jX7ppmkcJECL+S0i3kXVU
+      y5Me5BbrU8973jZNv/ax6+ZK6TM8jWmimL6of6OrX7ZU6E2WqazzsFrLG3o2kySb
+      zlhSgJ81Cl4tv3SbYiYXnJExKQvzf83DYotox3f0fwv7xln1A2ZLplCb0O+l/AK0
+      YE0DS2FPxSAHi0iwMfW2nNHJrXcY3LLHD77gRgje4Eveubi2xxa+Nmk/hmhLdIET
+      iVDFanoCrMVIpQ59XWHkzdFmoHXHBV7oibVjGSO7ULSQ7MJ1Nz51phuDJSgAIU7A
+      0zrLnOrAj/dfrlEWRhCvAgbuwLZX1A2sjNjXoPOHbsPiy+lO1KF8/XY7
+      -----END CERTIFICATE-----
+
+  ssl_privkey:
+    content: |
+      -----BEGIN PRIVATE KEY-----
+      MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC93U+sTmJwlvtf
+      16KxYTWdNok/EQzbXq4i2ie1nV2YoUvWSjB1K98Lr1YuDeT6OkdaQUGE/QI15Bjy
+      98tBwKLy746cUEXjKzFyJt1n3X+R263M2nMPQFs3gR/IzS2iqhuNmgybmEfjU7Sk
+      JlkZUcNA6bx2T+KfpEOR/eL4Ox0sVwSIeSgCz2wrkQIVwUs/CwMzzt4sv4q6HAWL
+      4BiZFOo1ZZbBLfNG2FECOz+BG0tNGI3d9nhDmBIwvWRlznbFrJOus9Qhm0j8p4g8
+      y0hvFWjNnAKkeICqbM2qGgyESVKv/pH44XF3e3O0OH1sbeQWw2xkY8xLi7+HmHSG
+      OjCqonwxAgMBAAECggEAVLi4oK6phowYx3+1fWlfPzPisl2tWwY4thyas5Pw+/ad
+      nJWmYeKduN0Ym5xfnLj8te2AixNLNTj/WQvxivmmvLjg7idzyBayDboB+iMAldlt
+      CIhB54BUM8ROpo/H2VoGyX0AOz4MdggYB1eFUqMFeaXTDwg+m/X0oOSlrxbRwcKc
+      Oy4lF0Ba68dy4FdDXzWaUaZlCSBXdXeDImLuqTl89j/QBno7hqyS03r1UFZwAzp7
+      s6pNT7keMpFr6b5RXUzKSIqc32FeCMROWE4SNWwyPRlnt3uNSZJz/hv0N3F7HlDW
+      FEX4omTzBMdVELl08WVaV9NlM/mYky8wTyinA3pVMQKBgQDBlZYKr31gNOEOfMt5
+      Uwnr7FwfC91SdmmNqU5+3xfpRWKwnQWgjFKeZT6BrzBLSUkBnwxijGaTtbMcRZSp
+      ZAJTKql3Nmpk1ibPp08FZ4MUsasLRmfOuOw0viwUYMi6oeoXR5g3ztheEaNN8WSf
+      TxENmTCt3AfJHce2rrz2cPiK8wKBgQD7FLEKKN5n4PTxvlabIrmuNBQKYaaVNyKw
+      PmWcj7kWyicM4jQAOT5JmcANYcPHhRobDl1z/sd8ETnYrZmLB7DWr8Rslpu/MKwC
+      HJKLe0cMNeQbvbMXX8TmOz2cFm01NRaBuJGhO2i8Zl7BQCcWZO6rbtAe04fqHbF6
+      GczwcirdSwKBgQDAN3neblY9mwQFUKDxfSSS4ASwxyUh5nX0tbI9g+PIOp894wxd
+      WDgJE1q3hm6bss8NDxJLIEISVQ7d+bEdaTJtxiSzPJL0QTgUZHqwURH1EF1YOraE
+      q1XPIS2/pkJqHq/EIdDhST/KWBUhJZnWHbo/GGcfmyUX67wMhwEWayI/RQKBgFIg
+      wYw+NAmsltKgXPnf0Pa/iDKhIHk8kLcvodMlW/itZTqcnz/XeZ1fkmeOLBkOW6yv
+      9TelBiF6DP7oQgotGNYQpmKSnR1b0Vfber/vMh03X4cHdRZXODPK+uscltpJpDQI
+      aHJh2W+O2L3Du0Vi/ILM+3yp2pJk5hG3cMbRwV2jAoGATljdnHd05yjcgVAMSDEd
+      hGaXgomauLfzUUE60KCmjCTlcrGLZ+wv5Nk5bT84WK6iUpWeEvjupL2tNWHA2qOJ
+      +dvtIPqm9biFX1tLypU5LJa10V+wmZOBaVA4P1yzqLOX+os1dyNWz2fg1WqjdF5W
+      h2AiSNLIwO7+oQzRYN7QRh4=
+      -----END PRIVATE KEY-----
+
+####################################################
+#  networks
+####################################################
+networks:
+  app-net:
+    driver: bridge
